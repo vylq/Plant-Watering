@@ -1,0 +1,81 @@
+<circuit version="1.1.0-SR2" rev="2224" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-200,-200" rotation="0" hflip="1" vflip="1" label="Arduino Uno" idLabPos="52,-22" labelrot="0" valLabPos="0,0" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="plant_watering.ino.hex" Auto_Load="true" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="SerialPort" CircId="SerialPort-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-300,-240" rotation="0" hflip="1" vflip="1" label="SerialPort" idLabPos="-20,-32" labelrot="0" valLabPos="-16,20" valLabRot="0" Auto="true" Baudrate="9600 _Bauds" DataBits="8 _Bits" StopBits="1 _Bits" SerialMon="false" />
+
+<item itemtype="Potentiometer" CircId="Potentiometer-1" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="0,-260" rotation="0" hflip="1" vflip="1" label="Moisture" idLabPos="-16,-24" labelrot="0" valLabPos="13,-19" valLabRot="0" Resistance="10 kΩ" Value_Ohm="5000 Ω" Slider="false" Scale="1" />
+
+<item itemtype="Rail" CircId="Rail-1" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-40,-300" rotation="90" hflip="1" vflip="1" label="5V" idLabPos="-64,-24" labelrot="0" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Ground" CircId="Ground-Pot" mainComp="false" Show_id="false" Show_Val="false" Pos="40,-220" rotation="0" hflip="1" vflip="1" label="Ground-Pot" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Push" CircId="Push-1" mainComp="false" Show_id="true" Show_Val="false" Pos="20,-100" rotation="0" hflip="1" vflip="1" label="Manual" idLabPos="-12,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="Space" />
+
+<item itemtype="Ground" CircId="Ground-Btn" mainComp="false" Show_id="false" Show_Val="false" Pos="60,-100" rotation="0" hflip="1" vflip="1" label="Ground-Btn" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Hd44780" CircId="Hd44780-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-380,-340" rotation="0" hflip="1" vflip="1" label="LCD 16x2" idLabPos="62,-89" labelrot="0" valLabPos="0,0" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Ground" CircId="Ground-LCD" mainComp="false" Show_id="false" Show_Val="false" Pos="-380,-300" rotation="0" hflip="1" vflip="1" label="Ground-LCD" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Led" CircId="Led-Green" mainComp="false" Show_id="true" Show_Val="false" Pos="120,-160" rotation="0" hflip="1" vflip="1" label="OK" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Color="Green" Grounded="true" Threshold="2.4 V" MaxCurrent="0.02 A" Resistance="220 Ω" />
+
+<item itemtype="Led" CircId="Led-Red" mainComp="false" Show_id="true" Show_Val="false" Pos="120,-120" rotation="0" hflip="1" vflip="1" label="Pump/Dry" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Color="Red" Grounded="true" Threshold="2.4 V" MaxCurrent="0.02 A" Resistance="220 Ω" />
+
+<item itemtype="RelaySPST" CircId="Relay-1" mainComp="false" Show_id="true" Show_Val="false" Pos="80,-60" rotation="0" hflip="1" vflip="1" label="Pump Relay" idLabPos="-16,-32" labelrot="0" valLabPos="-16,6" valLabRot="0" Norm_Close="false" DT="false" Poles="1" IOn="0.02 A" IOff="0.01 A" Inductance="0.1 H" Rcoil="100 Ω" ReaStep="0 ns" />
+
+<item itemtype="Diode" CircId="Diode-1" mainComp="false" Show_id="false" Show_Val="false" Pos="80,-20" rotation="-180" hflip="1" vflip="1" label="Flyback" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Model="Diode Default" Threshold="0.7 V" MaxCurrent="1 A" Resistance="0.05 Ω" BrkDownV="0 V" SatCurrent="48.5782 nA" EmCoef="2" />
+
+<item itemtype="Lamp" CircId="Lamp-1" mainComp="false" Show_id="true" Show_Val="false" Pos="200,-60" rotation="0" hflip="1" vflip="1" label="Pump Motor" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Resistance="100 Ω" Power="1 W" />
+
+<item itemtype="Rail" CircId="Rail-Pump" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="200,-100" rotation="90" hflip="1" vflip="1" label="12V" idLabPos="-64,-24" labelrot="0" valLabPos="-12,6" valLabRot="-90" Voltage="12 V" />
+
+<item itemtype="Ground" CircId="Ground-Pump" mainComp="false" Show_id="false" Show_Val="false" Pos="200,0" rotation="0" hflip="1" vflip="1" label="Ground-Pump" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Connector" uid="Conn-Ser-RX" startpinid="SerialPort-1-pin1" endpinid="Uno-1-1" pointList="-300,-232,-220,-232,-220,-176,-200,-176" />
+
+<item itemtype="Connector" uid="Conn-Ser-TX" startpinid="SerialPort-1-pin0" endpinid="Uno-1-0" pointList="-300,-248,-228,-248,-228,-184,-200,-184" />
+
+<item itemtype="Connector" uid="Conn-Pot-5V" startpinid="Rail-1-outnod" endpinid="Potentiometer-1-PinA" pointList="-40,-284,-40,-260,-12,-260" />
+
+<item itemtype="Connector" uid="Conn-Pot-GND" startpinid="Potentiometer-1-PinB" endpinid="Ground-Pot-Gnd" pointList="12,-260,40,-260,40,-236" />
+
+<item itemtype="Connector" uid="Conn-Pot-A0" startpinid="Potentiometer-1-PinM" endpinid="Uno-1-A0" pointList="0,-244,0,-100,-140,-100,-140,-152,-200,-152" />
+
+<item itemtype="Connector" uid="Conn-Btn-D2" startpinid="Push-1-pinP0" endpinid="Uno-1-2" pointList="4,-100,-12,-100,-12,-144,-200,-144" />
+
+<item itemtype="Connector" uid="Conn-Btn-GND" startpinid="Push-1-switch0pinN" endpinid="Ground-Btn-Gnd" pointList="36,-100,60,-100,60,-100" />
+
+<item itemtype="Connector" uid="Conn-LCD-D7" startpinid="Hd44780-1-dataPin7" endpinid="Uno-1-6" pointList="-412,-356,-412,-128,-200,-128" />
+
+<item itemtype="Connector" uid="Conn-LCD-D6" startpinid="Hd44780-1-dataPin6" endpinid="Uno-1-5" pointList="-420,-356,-420,-120,-200,-120" />
+
+<item itemtype="Connector" uid="Conn-LCD-D5" startpinid="Hd44780-1-dataPin5" endpinid="Uno-1-4" pointList="-428,-356,-428,-112,-200,-112" />
+
+<item itemtype="Connector" uid="Conn-LCD-D4" startpinid="Hd44780-1-dataPin4" endpinid="Uno-1-3" pointList="-436,-356,-436,-104,-200,-104" />
+
+<item itemtype="Connector" uid="Conn-LCD-EN" startpinid="Hd44780-1-PinEn" endpinid="Uno-1-11" pointList="-476,-356,-476,-72,-200,-72" />
+
+<item itemtype="Connector" uid="Conn-LCD-RS" startpinid="Hd44780-1-PinRS" endpinid="Uno-1-12" pointList="-492,-356,-492,-64,-200,-64" />
+
+<item itemtype="Connector" uid="Conn-LCD-RW" startpinid="Hd44780-1-PinRW" endpinid="Ground-LCD-Gnd" pointList="-484,-356,-484,-316,-380,-316" />
+
+<item itemtype="Connector" uid="Conn-LedG" startpinid="Led-Green-lPin" endpinid="Uno-1-8" pointList="104,-160,-40,-160,-40,-40,-200,-40" />
+
+<item itemtype="Connector" uid="Conn-LedR" startpinid="Led-Red-lPin" endpinid="Uno-1-9" pointList="104,-120,-32,-120,-32,-32,-200,-32" />
+
+<item itemtype="Connector" uid="Conn-Relay-D7" startpinid="Relay-1-inductor-lPin" endpinid="Uno-1-7" pointList="64,-60,-60,-60,-60,-48,-200,-48" />
+
+<item itemtype="Connector" uid="Conn-Relay-Diode1" startpinid="Relay-1-inductor-rPin" endpinid="Diode-1-lPin" pointList="96,-60,96,-20" />
+
+<item itemtype="Connector" uid="Conn-Diode-Coil" startpinid="Diode-1-rPin" endpinid="Relay-1-inductor-lPin" pointList="64,-20,64,-60" />
+
+<item itemtype="Connector" uid="Conn-Lamp-12V" startpinid="Rail-Pump-outnod" endpinid="Lamp-1-lPin" pointList="200,-84,200,-60,184,-60" />
+
+<item itemtype="Connector" uid="Conn-Lamp-RelaySw" startpinid="Lamp-1-rPin" endpinid="Relay-1-pinP2" pointList="216,-60,232,-60,232,-92,64,-92,64,-76" />
+
+<item itemtype="Connector" uid="Conn-Relay-Sw-GND" startpinid="Relay-1-switch0pinN" endpinid="Ground-Pump-Gnd" pointList="96,-76,200,-76,200,-16" />
+
+</circuit>

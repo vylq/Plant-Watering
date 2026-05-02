@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Plant Watering — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Plant Watering</h1>
+    <div class="status">
+      <span id="connDot" class="dot off"></span>
+      <span id="connText">Connecting...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <div class="label">Влажность</div>
+        <div class="big"><span id="moistureVal">—</span><span class="unit">%</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Насос</div>
+        <div class="big"><span id="pumpVal">—</span></div>
+        <div class="sub" id="pumpSource"></div>
+      </div>
+      <div class="card actions">
+        <div class="label">Ручное управление</div>
+        <button id="btnOn">Включить</button>
+        <button id="btnOff" class="secondary">Выключить</button>
+      </div>
+    </section>
+
+    <section class="chart-wrap">
+      <h2>Влажность во времени</h2>
+      <canvas id="chart"></canvas>
+    </section>
+
+    <section>
+      <h2>История поливов</h2>
+      <table id="events">
+        <thead><tr><th>Время</th><th>Действие</th><th>Источник</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
